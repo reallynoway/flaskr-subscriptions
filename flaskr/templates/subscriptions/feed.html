@@ -1,0 +1,27 @@
+﻿{% extends 'base.html' %}
+{% block header %}
+  <h1>{% block title %}Персональная лента{% endblock %}</h1>
+  {% if g.user %}<a class="action" href="{{ url_for('blog.create') }}">New</a>{% endif %}
+{% endblock %}
+{% block content %}
+  {% if not posts %}
+    <p>В вашей персональной ленте пока нет публикаций. Подпишитесь на авторов на главной странице.</p>
+  {% endif %}
+  {% for post in posts %}
+    <article class="post">
+      <header>
+        <div>
+          <h1>{{ post['title'] }}</h1>
+          <div class="about">
+            by {{ post['username'] }} on {{ post['created'].strftime('%Y-%m-%d') }}
+            <form action="{{ url_for('subscriptions.unsubscribe', author_id=post['author_id']) }}" method="post" style="display:inline;">
+              <button type="submit">Отписаться</button>
+            </form>
+          </div>
+        </div>
+      </header>
+      <p class="body">{{ post['body'] }}</p>
+    </article>
+    {% if not loop.last %}<hr>{% endif %}
+  {% endfor %}
+{% endblock %}

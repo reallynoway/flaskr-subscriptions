@@ -1,0 +1,14 @@
+﻿{
+  "users": ["anna", "ivan"],
+  "posts": [
+    {"author": "anna", "title": "Первый пост Анны", "body": "Заметка о разработке на Python"},
+    {"author": "anna", "title": "Второй пост Анны", "body": "Новая публикация в блоге"},
+    {"author": "ivan", "title": "Пост Ивана", "body": "Тестовая запись"}
+  ],
+  "cases": [
+    {"type": "valid", "subscriber": "ivan", "author": "anna", "expected": "Подписка оформлена, 2 поста в ленте"},
+    {"type": "duplicate", "subscriber": "ivan", "author": "anna", "expected": "Отклонено: повторная подписка"},
+    {"type": "self", "subscriber": "ivan", "author": "ivan", "expected": "Отклонено: подписка на самого себя"},
+    {"type": "unsubscribe", "subscriber": "ivan", "author": "anna", "expected": "Подписка удалена, лента пуста"}
+  ]
+}
